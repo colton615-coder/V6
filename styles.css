@@ -1,0 +1,58 @@
+* { box-sizing: border-box; }
+:root {
+  --bg: #000; --fg: #fff; --muted: #9ca3af; --card: #0a0a0a; --border: #111;
+  --brand: #4ade80; --danger: #ef4444; --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --space: 12px; --radius: 14px;
+  --bar: #1f2937; --barOk: #22c55e; --barWarn: #f59e0b; --barOver: #ef4444;
+}
+:root[data-theme="light"] {
+  --bg: #f7f7f7; --fg: #0a0a0a; --muted: #6b7280; --card: #fff; --border: #e5e7eb;
+  --shadow: 0 8px 20px rgba(0,0,0,.08); --bar: #e5e7eb; --barOk: #16a34a; --barWarn: #d97706; --barOver: #ef4444;
+}
+html, body { margin:0; padding:0; background:var(--bg); color:var(--fg); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,system-ui,sans-serif; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale; }
+body { min-height:100svh; display:flex; flex-direction:column; overflow-x:hidden; touch-action:manipulation; }
+main#view { flex:1; padding:var(--space); padding-bottom:calc(72px + env(safe-area-inset-bottom)); }
+.screen { display:none; animation:fade .12s ease; } .screen.active { display:block; }
+@keyframes fade { from{opacity:.7; transform:translateY(4px)} to{opacity:1; transform:none} }
+
+.card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:var(--space); box-shadow:var(--shadow); margin-bottom:var(--space); }
+.row{display:grid; grid-template-columns:120px 1fr; gap:8px; align-items:center; margin-top:8px;}
+.row.compact{grid-template-columns:1fr 1fr;} .row-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;}
+.row>label{color:var(--muted); font-size:13px;}
+.row>input,.row>select,textarea{width:100%; background:transparent; color:var(--fg); border:1px solid var(--border); border-radius:12px; padding:10px 12px;}
+.grid.two{display:grid; grid-template-columns:1fr; gap:var(--space);} @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr;}}
+.primary{background:var(--brand); border:none; color:#000; font-weight:700; padding:12px 14px; border-radius:999px;} button{font:inherit;} button.danger{background:var(--danger); color:#fff; border:none; padding:10px 12px; border-radius:12px;}
+.muted{color:var(--muted);} h1,h2,h3{margin:0 0 8px;} p{margin:0 0 8px;}
+
+/* Compact chips */
+.chips, .chips.three{display:grid; grid-template-columns:repeat(3,1fr); gap:8px;}
+.chips>div{border:1px solid var(--border); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:6px; align-items:flex-start;}
+.chips strong{font-size:16px;}
+
+/* Quick add inline */
+.qadd{display:grid; grid-template-columns:1fr 1.2fr 1.2fr auto; gap:8px;}
+.qadd input{height:40px;}
+
+/* List styles */
+.list{list-style:none; padding:0; margin:0;} .list li{display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 4px; border-bottom:1px solid var(--border);}
+.list.tight li{padding:8px 4px;}
+.badge{font-size:12px; padding:4px 8px; border-radius:999px; background:transparent; color:var(--muted); border:1px solid var(--border); width:fit-content;}
+.budget-meta{display:flex; gap:10px; font-size:12px; color:var(--muted);}
+
+/* Bars */
+.bar{height:10px; background:var(--bar); border-radius:999px; overflow:hidden;}
+.bar .fill{height:100%; width:0%; background:var(--barOk); transition:width .2s;}
+.bar.warn .fill{background:var(--barWarn);} .bar.over .fill{background:var(--barOver);}
+.budget-row{display:grid; grid-template-columns:1fr auto; align-items:center; gap:8px;}
+
+/* Tabs */
+.tabbar{position:fixed; left:0; right:0; bottom:0; background:rgba(10,10,10,.96); border-top:1px solid var(--border); display:grid; grid-template-columns:repeat(5,1fr); padding:6px 0; padding-bottom:calc(6px + env(safe-area-inset-bottom)); z-index:30;}
+:root[data-theme="light"] .tabbar{background:rgba(255,255,255,.96);}
+.tabbar button{background:transparent; color:var(--fg); border:none; padding:6px 0 4px; display:flex; flex-direction:column; gap:2px; align-items:center; justify-content:center; -webkit-tap-highlight-color:transparent;}
+.tabbar button span{font-size:11px; color:var(--muted);} .tabbar button.active{color:var(--brand);} .tabbar button.active span{color:var(--brand);}
+
+/* Lock screen (no accidental overlay) */
+.lock{position:fixed; inset:0; background:rgba(0,0,0,.65); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:100;}
+.lock.hidden{display:none;}
+.lock-card{background:var(--card); border:1px solid var(--border); border-radius:16px; padding:20px; width:min(92vw,420px); box-shadow:var(--shadow);}
+#passcodeInput{font-size:20px; text-align:center;}
